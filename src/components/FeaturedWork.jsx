@@ -3,6 +3,17 @@ import { CheckCircle2 } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { featuredWork } from '../data/portfolioData';
+import saasImg from '../assets/project-saas.jpg';
+import nextjsImg from '../assets/project-nextjs.jpg';
+import carecartImg from '../assets/project-carecart.jpg';
+import adaImg from '../assets/project-ada.jpg';
+
+const projectImages = {
+  'saas-ui-system': saasImg,
+  'ssr-react-apps': nextjsImg,
+  'carecart-seo-suite': carecartImg,
+  'ada-wcag-builds': adaImg
+};
 
 const categories = ['All', 'React & Next.js', 'WordPress & SaaS', 'Accessibility & SEO'];
 
@@ -62,49 +73,63 @@ export default function FeaturedWork() {
         </div>
 
         <div className="work-grid" ref={gridRef}>
-          {filteredItems.map((item) => (
-            <article className="work-card js-work-card" key={item.id}>
-              <div
-                className="work-card-glow"
-                style={{ background: item.accent }}
-                aria-hidden="true"
-              />
-              <div>
-                <div className="work-card-top">
-                  <span className="work-category">{item.category}</span>
-                  <span className="work-year">{item.year}</span>
-                </div>
-                <h3 className="work-title">{item.title}</h3>
-                <div className="work-company">{item.company}</div>
-                <p className="work-desc" style={{ marginTop: 14 }}>
-                  {item.description}
-                </p>
-              </div>
-
-              <div>
-                <ul className="work-highlights">
-                  {item.highlights.map((hl, idx) => (
-                    <li key={idx}>
-                      <CheckCircle2
-                        size={15}
-                        style={{ color: item.accent, flexShrink: 0, marginTop: 3 }}
-                        aria-hidden="true"
-                      />
-                      <span>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="tag-row" style={{ marginTop: 18 }}>
-                  {item.tags.map((tag) => (
-                    <span className="tech-tag" key={tag}>
-                      {tag}
+          {filteredItems.map((item) => {
+            const coverImg = projectImages[item.id];
+            return (
+              <article className="work-card js-work-card" key={item.id}>
+                <div
+                  className="work-card-glow"
+                  style={{ background: item.accent }}
+                  aria-hidden="true"
+                />
+                {coverImg && (
+                  <div className="work-card-media">
+                    <img src={coverImg} alt={`${item.title} visual preview`} loading="lazy" />
+                    <div className="work-card-media-scrim" aria-hidden="true" />
+                    <span
+                      className="work-card-accent-pill"
+                      style={{ borderColor: `${item.accent}55`, color: item.accent }}
+                    >
+                      {item.category}
                     </span>
-                  ))}
+                  </div>
+                )}
+                <div>
+                  <div className="work-card-top">
+                    <span className="work-category">{item.company}</span>
+                    <span className="work-year">{item.year}</span>
+                  </div>
+                  <h3 className="work-title">{item.title}</h3>
+                  <p className="work-desc" style={{ marginTop: 12 }}>
+                    {item.description}
+                  </p>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div>
+                  <ul className="work-highlights">
+                    {item.highlights.map((hl, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2
+                          size={15}
+                          style={{ color: item.accent, flexShrink: 0, marginTop: 3 }}
+                          aria-hidden="true"
+                        />
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="tag-row" style={{ marginTop: 18 }}>
+                    {item.tags.map((tag) => (
+                      <span className="tech-tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

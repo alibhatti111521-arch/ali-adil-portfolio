@@ -604,6 +604,121 @@ button {
   margin-top: 2px;
 }
 
+/* Hero Editorial Portrait Showcase */
+.hero-portrait-showcase {
+  position: relative;
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: #0a0d12;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card:hover .hero-portrait-img {
+  transform: scale(1.04);
+}
+
+.hero-portrait-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.04) 30%, rgba(7, 8, 10, 0.9) 100%);
+  pointer-events: none;
+}
+
+.hero-portrait-overlay {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+
+.hero-portrait-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 8, 10, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #a7f3d0;
+  white-space: nowrap;
+}
+
+.avatar-fallback-lg {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+/* Featured Work Cover Visuals */
+.work-card-media {
+  position: relative;
+  margin: -30px -30px 4px;
+  height: 210px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #080a0f;
+}
+
+.work-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.work-card:hover .work-card-media img {
+  transform: scale(1.06);
+}
+
+.work-card-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.08) 25%, rgba(14, 17, 23, 0.92) 100%);
+  pointer-events: none;
+}
+
+.work-card-accent-pill {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 8, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 /* Profile Avatar / Photo Frame */
 .hero-profile-row {
   display: flex;

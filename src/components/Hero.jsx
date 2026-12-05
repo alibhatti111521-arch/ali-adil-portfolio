@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, MapPin, Terminal } from 'lucide-react';
 import { profile } from '../data/portfolioData';
+import profilePhoto from '../assets/profile.jpg';
 
 export default function Hero({ onNavigate }) {
   const [imgError, setImgError] = useState(false);
@@ -75,6 +76,34 @@ export default function Hero({ onNavigate }) {
           </div>
 
           <div className="hero-card js-hero-card" aria-label="Developer profile card">
+            <div className="hero-portrait-showcase">
+              {!imgError ? (
+                <img
+                  src={profilePhoto}
+                  alt={`${profile.name} — ${profile.role}`}
+                  className="hero-portrait-img"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="avatar-fallback-lg" aria-hidden="true">
+                  AA
+                </div>
+              )}
+              <div className="hero-portrait-scrim" aria-hidden="true" />
+              <div className="hero-portrait-overlay">
+                <div>
+                  <div className="hero-profile-name">{profile.name}</div>
+                  <div className="hero-profile-role">
+                    {profile.role} &bull; 2.5+ Years
+                  </div>
+                </div>
+                <span className="hero-portrait-chip">
+                  <span className="pulse-dot" aria-hidden="true" />
+                  Open to Work
+                </span>
+              </div>
+            </div>
+
             <div className="hero-card-top">
               <div className="window-dots" aria-hidden="true">
                 <span />
@@ -82,30 +111,6 @@ export default function Hero({ onNavigate }) {
                 <span />
               </div>
               <span className="code-filename">ali-adil.config.ts</span>
-            </div>
-
-            <div className="hero-profile-row">
-              <div className="avatar-frame">
-                <div className="avatar-inner">
-                  {!imgError ? (
-                    <img
-                      src="/profile.jpg"
-                      alt={`${profile.name} portrait`}
-                      onError={() => setImgError(true)}
-                    />
-                  ) : (
-                    <span className="avatar-fallback" aria-hidden="true">
-                      AA
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div>
-                <div className="hero-profile-name">{profile.name}</div>
-                <div className="hero-profile-role">
-                  {profile.role} &bull; 2.5+ Years
-                </div>
-              </div>
             </div>
 
             <pre className="code-block">
