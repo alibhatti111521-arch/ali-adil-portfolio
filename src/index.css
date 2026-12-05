@@ -60,6 +60,11 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
 button {
   font-family: inherit;
   cursor: pointer;
@@ -392,14 +397,14 @@ button {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 136px 0 88px;
+  padding: 108px 0 64px;
   position: relative;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
   align-items: center;
 }
 
@@ -518,10 +523,12 @@ button {
 /* Hero Terminal / Profile Card */
 .hero-card {
   position: relative;
+  width: 100%;
+  min-width: 0;
   background: linear-gradient(160deg, rgba(20, 24, 33, 0.92), rgba(10, 12, 17, 0.96));
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  padding: 20px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
@@ -567,10 +574,11 @@ button {
 
 .code-block {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.75;
+  font-size: 0.78rem;
+  line-height: 1.6;
   color: #d4d4d8;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
+  overflow-x: auto;
 }
 
 .code-key { color: #7dd3fc; }
@@ -607,16 +615,19 @@ button {
 /* Hero Editorial Portrait Showcase */
 .hero-portrait-showcase {
   position: relative;
-  height: 250px;
+  width: 100%;
+  height: 230px;
   border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   border: 1px solid rgba(52, 211, 153, 0.28);
   background: #0a0d12;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .hero-portrait-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -677,17 +688,21 @@ button {
 /* Featured Work Cover Visuals */
 .work-card-media {
   position: relative;
+  width: calc(100% + 60px);
   margin: -30px -30px 4px;
-  height: 210px;
+  height: 220px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background: #080a0f;
 }
 
 .work-card-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
@@ -1114,7 +1129,7 @@ button {
 /* About Bento Grid */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 28px;
   align-items: stretch;
 }
@@ -1388,12 +1403,13 @@ button {
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
 .work-card {
   position: relative;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
