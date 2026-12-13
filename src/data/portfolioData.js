@@ -123,7 +123,7 @@ export const orbitalSkills = [
     name: 'Figma / XD / PS',
     category: 'Frontend UI',
     ring: 'outer',
-    angle: 18,
+    angle: 30,
     accent: '#f472b6',
     usedAt: 'WPBrigade & Vaival',
     detail: 'Translating Figma, Adobe XD, and Photoshop specs into pixel-perfect responsive layouts.'
@@ -133,7 +133,7 @@ export const orbitalSkills = [
     name: 'WCAG / ADA',
     category: 'A11y & SEO',
     ring: 'outer',
-    angle: 63,
+    angle: 75,
     accent: '#f59e0b',
     usedAt: 'Ecomback',
     detail: 'Accessible landmarks, ARIA attributes, keyboard focus order, and WAVE Accessibility auditing.'
@@ -143,7 +143,7 @@ export const orbitalSkills = [
     name: 'Technical SEO',
     category: 'A11y & SEO',
     ring: 'outer',
-    angle: 108,
+    angle: 120,
     accent: '#34d399',
     usedAt: 'Messa Industries & WPBrigade',
     detail: 'Screaming Frog & Semrush audits, crawlability fixes, semantic HTML, and metadata health.'
@@ -153,7 +153,7 @@ export const orbitalSkills = [
     name: 'Elementor & ACF',
     category: 'CMS & Backend',
     ring: 'outer',
-    angle: 153,
+    angle: 165,
     accent: '#c084fc',
     usedAt: 'WPBrigade & Ecomback',
     detail: 'Custom SaaS landing pages, pricing tables, reusable blocks, and dynamic custom fields.'
@@ -163,7 +163,7 @@ export const orbitalSkills = [
     name: 'Chakra & MUI',
     category: 'Frontend UI',
     ring: 'outer',
-    angle: 198,
+    angle: 210,
     accent: '#38bdf8',
     usedAt: 'Vaival Technologies',
     detail: 'Accessible design systems built with Chakra UI, Material UI, NextUI, Bootstrap, and SCSS.'
@@ -173,7 +173,7 @@ export const orbitalSkills = [
     name: 'PHP & CareCart',
     category: 'CMS & Backend',
     ring: 'outer',
-    angle: 243,
+    angle: 255,
     accent: '#818cf8',
     usedAt: 'Messa Industries & WPBrigade',
     detail: 'Custom WordPress templates, CareCart PHP application UI updates, and backend feature fixes.'
@@ -183,7 +183,7 @@ export const orbitalSkills = [
     name: 'MongoDB & SQL',
     category: 'CMS & Backend',
     ring: 'outer',
-    angle: 288,
+    angle: 300,
     accent: '#4ade80',
     usedAt: 'Full-Stack Foundations',
     detail: 'Relational SQL Server & document-based MongoDB data modeling and API integration.'
@@ -193,7 +193,7 @@ export const orbitalSkills = [
     name: 'Git, Jira & Agile',
     category: 'A11y & SEO',
     ring: 'outer',
-    angle: 333,
+    angle: 345,
     accent: '#fb923c',
     usedAt: 'All Production Teams',
     detail: 'Version control with Git/GitHub, API validation in Postman, and Agile/Scrum sprints in Jira.'

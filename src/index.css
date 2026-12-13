@@ -840,6 +840,16 @@ button {
   pointer-events: none;
 }
 
+.orbit-character-core::before {
+  content: '';
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(56, 189, 248, 0.1) 52%, transparent 75%);
+  filter: blur(18px);
+  z-index: -1;
+}
+
 .orbit-character-core.is-compact {
   width: 156px;
   height: 252px;
