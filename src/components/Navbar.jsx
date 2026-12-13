@@ -3,10 +3,10 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/portfolioData';
 
 const navLinks = [
+  { label: 'Skills Orbit', href: '#skills-orbit' },
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' }
 ];
 

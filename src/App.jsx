@@ -6,6 +6,7 @@ import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
+import SkillsOrbit from './components/SkillsOrbit';
 import MotionReel from './components/MotionReel';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -287,6 +288,7 @@ export default function App() {
         <main id="main-content">
           <Hero onNavigate={handleNavigate} />
           <TechMarquee />
+          <SkillsOrbit />
           <MotionReel />
           <About />
           <Experience />

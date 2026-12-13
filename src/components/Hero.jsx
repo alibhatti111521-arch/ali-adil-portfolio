@@ -1,15 +1,93 @@
-import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, MapPin, Terminal } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Layers,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Zap
+} from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { profile } from '../data/portfolioData';
-import profilePhoto from '../assets/profile.jpg';
+import heroVisual from '../assets/hero-visual.jpg';
+
+const labTabs = [
+  { id: 'architecture', label: 'Architecture', icon: Layers },
+  { id: 'motion', label: 'GSAP Motion', icon: Sparkles },
+  { id: 'standards', label: 'A11y & SEO', icon: ShieldCheck }
+];
 
 export default function Hero({ onNavigate }) {
-  const [imgError, setImgError] = useState(false);
+  const [activeTab, setActiveTab] = useState('architecture');
+  const [burstCount, setBurstCount] = useState(0);
+  const cardRef = useRef(null);
+
+  // Interactive 3D tilt + spotlight on desktop fine pointers
+  const handlePointerMove = (e) => {
+    const card = cardRef.current;
+    if (!card || !window.matchMedia('(pointer: fine)').matches) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = ((y / rect.height) - 0.5) * -7;
+    const ry = ((x / rect.width) - 0.5) * 7;
+
+    card.style.setProperty('--mx', `${x}px`);
+    card.style.setProperty('--my', `${y}px`);
+
+    gsap.to(card, {
+      rotateX: rx,
+      rotateY: ry,
+      transformPerspective: 900,
+      duration: 0.35,
+      ease: 'power2.out'
+    });
+  };
+
+  const handlePointerLeave = () => {
+    const card = cardRef.current;
+    if (!card) return;
+    gsap.to(card, {
+      rotateX: 0,
+      rotateY: 0,
+      duration: 0.55,
+      ease: 'elastic.out(1, 0.5)'
+    });
+  };
+
+  // Kinetic GSAP wave animation inside Motion tab
+  useGSAP(
+    () => {
+      gsap.fromTo(
+        '.js-lab-panel',
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
+      );
+
+      if (activeTab === 'motion') {
+        gsap.fromTo(
+          '.js-kinetic-bar',
+          { scaleY: 0.25 },
+          {
+            scaleY: 1,
+            duration: 0.55,
+            stagger: { each: 0.06, from: 'center', yoyo: true, repeat: 1 },
+            ease: 'power3.inOut'
+          }
+        );
+      }
+    },
+    { scope: cardRef, dependencies: [activeTab, burstCount] }
+  );
+
   return (
     <section id="top" className="hero">
       <div className="container">
         <div className="hero-grid">
-          <div>
+          <div className="hero-left">
             <div className="availability-pill js-hero-reveal">
               <span className="pulse-dot" aria-hidden="true" />
               <span>{profile.availability}</span>
@@ -42,14 +120,14 @@ export default function Hero({ onNavigate }) {
 
             <div className="hero-cta-row js-hero-reveal">
               <a
-                href="#work"
+                href="#skills-orbit"
                 className="btn btn-primary js-magnetic"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#work');
+                  onNavigate('#skills-orbit');
                 }}
               >
-                Explore Selected Work
+                Explore Skills Orbit
                 <ArrowDownRight size={17} aria-hidden="true" />
               </a>
               <a
@@ -75,94 +153,110 @@ export default function Hero({ onNavigate }) {
             </div>
           </div>
 
-          <div className="hero-card js-hero-card" aria-label="Developer profile card">
-            <div className="hero-portrait-showcase">
-              {!imgError ? (
-                <img
-                  src={profilePhoto}
-                  alt={`${profile.name} — ${profile.role}`}
-                  className="hero-portrait-img"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div className="avatar-fallback-lg" aria-hidden="true">
-                  AA
-                </div>
-              )}
-              <div className="hero-portrait-scrim" aria-hidden="true" />
-              <div className="hero-portrait-overlay">
-                <div>
-                  <div className="hero-profile-name">{profile.name}</div>
-                  <div className="hero-profile-role">
-                    {profile.role} &bull; 2.5+ Years
+          <div
+            ref={cardRef}
+            className="hero-card spotlight-card js-hero-card"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            aria-label="Interactive frontend engineering playground"
+          >
+            <div className="hero-lab-visual">
+              <img
+                src={heroVisual}
+                alt="Abstract layered dark web architecture preview"
+                className="hero-lab-img"
+              />
+              <div className="hero-lab-scrim" aria-hidden="true" />
+              <div className="hero-lab-badge">
+                <Zap size={13} aria-hidden="true" />
+                Interactive Frontend Lab
+              </div>
+            </div>
+
+            <div className="hero-lab-tabs" role="tablist" aria-label="Engineering focus tabs">
+              {labTabs.map((tab) => {
+                const TabIcon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`hero-lab-tab ${active ? 'is-active' : ''}`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    <TabIcon size={14} aria-hidden="true" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hero-lab-body js-lab-panel">
+              {activeTab === 'architecture' && (
+                <div className="lab-stack-list">
+                  <div className="lab-row">
+                    <span className="lab-row-key">UI Frameworks</span>
+                    <span className="lab-row-val">React.js • Next.js SSR • TypeScript</span>
+                  </div>
+                  <div className="lab-row">
+                    <span className="lab-row-key">Design Systems</span>
+                    <span className="lab-row-val">Tailwind • NextUI • Chakra • MUI</span>
+                  </div>
+                  <div className="lab-row">
+                    <span className="lab-row-key">CMS &amp; Commerce</span>
+                    <span className="lab-row-val">WordPress • Elementor • ACF • PHP</span>
                   </div>
                 </div>
-                <span className="hero-portrait-chip">
-                  <span className="pulse-dot" aria-hidden="true" />
-                  Open to Work
-                </span>
-              </div>
-            </div>
+              )}
 
-            <div className="hero-card-top">
-              <div className="window-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="code-filename">ali-adil.config.ts</span>
-            </div>
+              {activeTab === 'motion' && (
+                <div className="lab-motion-box">
+                  <div className="lab-bars" aria-hidden="true">
+                    {[0, 1, 2, 3, 4, 5, 6, 7].map((bar) => (
+                      <span key={bar} className="lab-bar js-kinetic-bar" />
+                    ))}
+                  </div>
+                  <div className="lab-motion-footer">
+                    <span>GSAP ScrollTrigger &bull; Lenis 60fps</span>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => setBurstCount((c) => c + 1)}
+                    >
+                      Trigger Pulse
+                    </button>
+                  </div>
+                </div>
+              )}
 
-            <pre className="code-block">
-              <code>
-                <span className="code-punc">const</span>{' '}
-                <span className="code-key">developer</span>{' '}
-                <span className="code-punc">=</span> {'{\n'}
-                {'  '}name<span className="code-punc">:</span>{' '}
-                <span className="code-str">&quot;Ali Adil&quot;</span>
-                <span className="code-punc">,</span>
-                {'\n'}
-                {'  '}role<span className="code-punc">:</span>{' '}
-                <span className="code-str">&quot;Frontend Developer&quot;</span>
-                <span className="code-punc">,</span>
-                {'\n'}
-                {'  '}core<span className="code-punc">:</span> [
-                <span className="code-str">&quot;React.js&quot;</span>,{' '}
-                <span className="code-str">&quot;Next.js&quot;</span>,{' '}
-                <span className="code-str">&quot;TS&quot;</span>]
-                <span className="code-punc">,</span>
-                {'\n'}
-                {'  '}cms<span className="code-punc">:</span>{' '}
-                <span className="code-str">&quot;WordPress / Elementor / ACF&quot;</span>
-                <span className="code-punc">,</span>
-                {'\n'}
-                {'  '}standards<span className="code-punc">:</span> [
-                <span className="code-str">&quot;WCAG/ADA&quot;</span>,{' '}
-                <span className="code-str">&quot;Technical SEO&quot;</span>]
-                <span className="code-punc">,</span>
-                {'\n'}
-                {'  '}pixelPerfect<span className="code-punc">:</span>{' '}
-                <span className="code-bool">true</span>
-                {'\n}'}
-              </code>
-            </pre>
+              {activeTab === 'standards' && (
+                <div className="lab-stack-list">
+                  <div className="lab-row">
+                    <span className="lab-row-key">Accessibility</span>
+                    <span className="lab-row-val is-accent">WCAG / ADA • WAVE Audited</span>
+                  </div>
+                  <div className="lab-row">
+                    <span className="lab-row-key">Technical SEO</span>
+                    <span className="lab-row-val">Screaming Frog &bull; Semrush</span>
+                  </div>
+                  <div className="lab-row">
+                    <span className="lab-row-key">Performance</span>
+                    <span className="lab-row-val">Core Web Vitals &bull; Lazy Assets</span>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <div className="hero-stat-grid">
               <div className="hero-stat-box">
                 <div className="hero-stat-val">2.5+ Yrs</div>
-                <div className="hero-stat-label">Frontend Experience</div>
+                <div className="hero-stat-label">Frontend Delivery</div>
               </div>
               <div className="hero-stat-box">
-                <div className="hero-stat-val">4 Roles</div>
-                <div className="hero-stat-label">SaaS &amp; Agency Delivery</div>
-              </div>
-              <div className="hero-stat-box">
-                <div className="hero-stat-val">WCAG / ADA</div>
-                <div className="hero-stat-label">Inclusive Interfaces</div>
-              </div>
-              <div className="hero-stat-box">
-                <div className="hero-stat-val">BSCS</div>
-                <div className="hero-stat-label">UMT Lahore (2023)</div>
+                <div className="hero-stat-val">4 Companies</div>
+                <div className="hero-stat-label">SaaS, Agency &amp; E-Com</div>
               </div>
             </div>
           </div>

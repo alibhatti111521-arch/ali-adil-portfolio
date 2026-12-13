@@ -46,7 +46,7 @@ export const marqueeItems = [
   'Next.js (SSR)',
   'TypeScript',
   'JavaScript ES6+',
-  'GSAP Animations',
+  'GSAP Choreography',
   'Tailwind CSS',
   'NextUI & Chakra UI',
   'WordPress & ACF',
@@ -55,6 +55,149 @@ export const marqueeItems = [
   'Technical SEO',
   'Figma to Code',
   'MongoDB & SQL Server'
+];
+
+export const orbitalSkills = [
+  {
+    id: 'react',
+    name: 'React.js',
+    category: 'Frontend UI',
+    ring: 'inner',
+    angle: 0,
+    accent: '#34d399',
+    usedAt: 'Vaival Technologies',
+    detail: 'Component-driven SPAs, reusable hooks, state management, and fluid interactive interfaces.'
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js (SSR)',
+    category: 'Frontend UI',
+    ring: 'inner',
+    angle: 60,
+    accent: '#38bdf8',
+    usedAt: 'Vaival Technologies',
+    detail: 'Server-Side Rendered web applications built for fast first paint and search crawlability.'
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'Frontend UI',
+    ring: 'inner',
+    angle: 120,
+    accent: '#60a5fa',
+    usedAt: 'Core Engineering Stack',
+    detail: 'Type-safe component contracts, predictable UI state, and scalable frontend maintenance.'
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    category: 'Frontend UI',
+    ring: 'inner',
+    angle: 180,
+    accent: '#2dd4bf',
+    usedAt: 'Vaival Technologies & Freelance',
+    detail: 'Rapid design-system implementation, responsive breakpoints, and custom utility tokens.'
+  },
+  {
+    id: 'wordpress',
+    name: 'WordPress',
+    category: 'CMS & Backend',
+    ring: 'inner',
+    angle: 240,
+    accent: '#a78bfa',
+    usedAt: 'WPBrigade & Ecomback',
+    detail: 'SaaS marketing architectures, custom child themes, CPTs, taxonomies, and ACF schemas.'
+  },
+  {
+    id: 'gsap',
+    name: 'GSAP & UI Motion',
+    category: 'Frontend UI',
+    ring: 'inner',
+    angle: 300,
+    accent: '#34d399',
+    usedAt: 'Interactive Experiences',
+    detail: 'ScrollTrigger choreography, timeline sequencing, Swiper.js sliders, and 60fps micro-interactions.'
+  },
+  {
+    id: 'figma',
+    name: 'Figma / XD / PS',
+    category: 'Frontend UI',
+    ring: 'outer',
+    angle: 18,
+    accent: '#f472b6',
+    usedAt: 'WPBrigade & Vaival',
+    detail: 'Translating Figma, Adobe XD, and Photoshop specs into pixel-perfect responsive layouts.'
+  },
+  {
+    id: 'wcag',
+    name: 'WCAG / ADA',
+    category: 'A11y & SEO',
+    ring: 'outer',
+    angle: 63,
+    accent: '#f59e0b',
+    usedAt: 'Ecomback',
+    detail: 'Accessible landmarks, ARIA attributes, keyboard focus order, and WAVE Accessibility auditing.'
+  },
+  {
+    id: 'seo',
+    name: 'Technical SEO',
+    category: 'A11y & SEO',
+    ring: 'outer',
+    angle: 108,
+    accent: '#34d399',
+    usedAt: 'Messa Industries & WPBrigade',
+    detail: 'Screaming Frog & Semrush audits, crawlability fixes, semantic HTML, and metadata health.'
+  },
+  {
+    id: 'elementor',
+    name: 'Elementor & ACF',
+    category: 'CMS & Backend',
+    ring: 'outer',
+    angle: 153,
+    accent: '#c084fc',
+    usedAt: 'WPBrigade & Ecomback',
+    detail: 'Custom SaaS landing pages, pricing tables, reusable blocks, and dynamic custom fields.'
+  },
+  {
+    id: 'uilibs',
+    name: 'Chakra & MUI',
+    category: 'Frontend UI',
+    ring: 'outer',
+    angle: 198,
+    accent: '#38bdf8',
+    usedAt: 'Vaival Technologies',
+    detail: 'Accessible design systems built with Chakra UI, Material UI, NextUI, Bootstrap, and SCSS.'
+  },
+  {
+    id: 'php',
+    name: 'PHP & CareCart',
+    category: 'CMS & Backend',
+    ring: 'outer',
+    angle: 243,
+    accent: '#818cf8',
+    usedAt: 'Messa Industries & WPBrigade',
+    detail: 'Custom WordPress templates, CareCart PHP application UI updates, and backend feature fixes.'
+  },
+  {
+    id: 'databases',
+    name: 'MongoDB & SQL',
+    category: 'CMS & Backend',
+    ring: 'outer',
+    angle: 288,
+    accent: '#4ade80',
+    usedAt: 'Full-Stack Foundations',
+    detail: 'Relational SQL Server & document-based MongoDB data modeling and API integration.'
+  },
+  {
+    id: 'workflow',
+    name: 'Git, Jira & Agile',
+    category: 'A11y & SEO',
+    ring: 'outer',
+    angle: 333,
+    accent: '#fb923c',
+    usedAt: 'All Production Teams',
+    detail: 'Version control with Git/GitHub, API validation in Postman, and Agile/Scrum sprints in Jira.'
+  }
 ];
 
 export const experiences = [
@@ -141,9 +284,14 @@ export const featuredWork = [
     title: 'SaaS Marketing & Pricing Platform',
     company: 'WPBrigade',
     year: '2025 – 2026',
+    role: 'Frontend / WordPress Developer',
     tagline: 'Custom WordPress child themes, dynamic pricing tables, and interactive product showcases.',
     description:
       'Architected modular SaaS templates—including landing pages, interactive pricing tables, dashboards, and feature pages—translated directly from Figma with Swiper.js sliders, ACF schemas, and Core Web Vitals optimization.',
+    challenge:
+      'SaaS product teams needed rapid landing and pricing launches without breaking parent-theme update safety or Core Web Vitals.',
+    architecture:
+      'Built an extensible child-theme architecture backed by CPTs, taxonomies, reusable blocks, ACF field groups, lazy loading, and semantic markup.',
     tags: ['WordPress', 'Child Themes', 'Figma to Code', 'Swiper.js', 'ACF', 'Core Web Vitals'],
     highlights: [
       'Pixel-perfect responsive delivery across desktop, tablet, and mobile viewports',
@@ -158,9 +306,14 @@ export const featuredWork = [
     title: 'Next.js SSR Web Applications',
     company: 'Vaival Technologies',
     year: '2023 – 2024',
+    role: 'Associate Software Engineer',
     tagline: 'Server-rendered React & Next.js interfaces powered by Tailwind, Chakra UI, and Material UI.',
     description:
       'Engineered fast, SEO-ready React.js and Next.js applications featuring Server-Side Rendering (SSR), clean state management, and reusable UI primitives built from Figma specifications.',
+    challenge:
+      'Deliver complex multi-screen Figma prototypes with fast initial page loads and consistent component styling across teams.',
+    architecture:
+      'Implemented SSR routes in Next.js paired with modular Tailwind CSS, SCSS, Chakra UI, and Material UI primitives and structured client state.',
     tags: ['React.js', 'Next.js SSR', 'Tailwind CSS', 'Chakra UI', 'Material UI', 'SCSS'],
     highlights: [
       'Server-Side Rendering (SSR) architecture for fast initial paint and crawlability',
@@ -175,9 +328,14 @@ export const featuredWork = [
     title: 'CareCart PHP UI & Technical SEO Overhaul',
     company: 'Messa Industries',
     year: '2026 – Present',
+    role: 'Frontend Developer',
     tagline: 'Interface modernization paired with deep Screaming Frog & Semrush crawl diagnostics.',
     description:
       'Redesigned frontend user flows for improved visual clarity and usability while maintaining the CareCart PHP application and eliminating technical SEO bottlenecks across metadata, links, and site structure.',
+    challenge:
+      'Legacy storefront pages and CareCart PHP flows suffered from UI friction alongside broken links, metadata gaps, and crawlability warnings.',
+    architecture:
+      'Conducted Screaming Frog SEO Spider and Semrush audits while shipping responsive Bootstrap/PHP UI upgrades and backend fixes.',
     tags: ['PHP', 'CareCart', 'Bootstrap', 'Screaming Frog', 'Semrush', 'Technical SEO'],
     highlights: [
       'Full UI/UX redesigns focused on usability, visual appeal, and responsiveness',
@@ -192,9 +350,14 @@ export const featuredWork = [
     title: 'ADA & WCAG Accessible Web Builds',
     company: 'Ecomback',
     year: '2025',
+    role: 'WordPress Developer',
     tagline: 'Inclusive WordPress & Shopify storefronts audited for full WCAG compliance.',
     description:
       'Built custom Elementor and WordPress client sites alongside Shopify store setups, systematically auditing and remediating accessibility barriers using WAVE Accessibility and specialized toolsets.',
+    challenge:
+      'Client WordPress and e-commerce builds required verified ADA/WCAG compliance without compromising visual brand identity.',
+    architecture:
+      'Paired custom Elementor layouts and Shopify storefront customization with WAVE Accessibility testing, semantic landmarks, contrast tuning, and keyboard navigation.',
     tags: ['WCAG / ADA', 'WAVE Accessibility', 'WordPress', 'Elementor', 'Shopify'],
     highlights: [
       'Systematic ADA compliance audits using WAVE Accessibility tools',
