@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { orbitalSkills, profile } from '../data/portfolioData';
-import CartoonDeveloper from './CartoonDeveloper';
+import profilePhoto from '../assets/profile.jpg';
 
 const orbitFilters = ['All Orbit', 'Frontend UI', 'CMS & Backend', 'A11y & SEO'];
 
@@ -60,14 +60,6 @@ export default function SkillsOrbit() {
           duration: 78,
           repeat: -1,
           ease: 'none'
-        });
-
-        gsap.to('.js-orbit-character', {
-          y: -6,
-          duration: 2.8,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut'
         });
       });
 
@@ -192,9 +184,17 @@ export default function SkillsOrbit() {
               />
             </svg>
 
-            {/* Center Standing Cartoon Character (Transparent Background) */}
-            <div className="orbit-character-core js-orbit-character">
-              <CartoonDeveloper className="orbit-character-svg" />
+            {/* Center Studio Portrait Core */}
+            <div className="orbit-center-core">
+              <div className="orbit-center-ring" aria-hidden="true" />
+              <div className="orbit-portrait-frame">
+                <img
+                  src={profilePhoto}
+                  alt={`${profile.name} studio portrait`}
+                  className="orbit-portrait-img"
+                />
+                <div className="orbit-portrait-vignette" aria-hidden="true" />
+              </div>
               <div className="orbit-center-badge">
                 <span className="pulse-dot" aria-hidden="true" />
                 <span>{profile.name}</span>
@@ -278,11 +278,19 @@ export default function SkillsOrbit() {
             </div>
           </div>
 
-          {/* Mobile Compact Standing Character + Interactive Skill Pills */}
+          {/* Mobile Compact Studio Portrait + Interactive Skill Pills */}
           <div className="orbit-mobile-panel">
             <div className="orbit-mobile-hero">
-              <div className="orbit-character-core is-compact js-orbit-character">
-                <CartoonDeveloper className="orbit-character-svg" />
+              <div className="orbit-center-core is-compact">
+                <div className="orbit-center-ring" aria-hidden="true" />
+                <div className="orbit-portrait-frame">
+                  <img
+                    src={profilePhoto}
+                    alt={`${profile.name} studio portrait`}
+                    className="orbit-portrait-img"
+                  />
+                  <div className="orbit-portrait-vignette" aria-hidden="true" />
+                </div>
                 <div className="orbit-center-badge">
                   <span className="pulse-dot" aria-hidden="true" />
                   <span>{profile.name}</span>
