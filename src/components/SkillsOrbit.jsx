@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { orbitalSkills, profile } from '../data/portfolioData';
-import profilePhoto from '../assets/profile.jpg';
+import CartoonDeveloper from './CartoonDeveloper';
 
 const orbitFilters = ['All Orbit', 'Frontend UI', 'CMS & Backend', 'A11y & SEO'];
 
@@ -61,6 +61,14 @@ export default function SkillsOrbit() {
           repeat: -1,
           ease: 'none'
         });
+
+        gsap.to('.js-orbit-character', {
+          y: -6,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
       });
 
       return () => mm.revert();
@@ -103,7 +111,7 @@ export default function SkillsOrbit() {
 
   const getNodePosition = (ring, angleDeg) => {
     const rad = (angleDeg * Math.PI) / 180;
-    const radiusPct = ring === 'inner' ? 28.5 : 44.5;
+    const radiusPct = ring === 'inner' ? 32.5 : 46.5;
     const x = 50 + radiusPct * Math.cos(rad);
     const y = 50 + radiusPct * Math.sin(rad);
     return { left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` };
@@ -163,11 +171,11 @@ export default function SkillsOrbit() {
                   <stop offset="100%" stopColor="transparent" />
                 </radialGradient>
               </defs>
-              <circle cx="300" cy="300" r="280" fill="url(#orbitCenterGlow)" />
+              <circle cx="300" cy="300" r="285" fill="url(#orbitCenterGlow)" />
               <circle
                 cx="300"
                 cy="300"
-                r="171"
+                r="195"
                 fill="none"
                 stroke="rgba(255, 255, 255, 0.08)"
                 strokeWidth="1"
@@ -176,7 +184,7 @@ export default function SkillsOrbit() {
               <circle
                 cx="300"
                 cy="300"
-                r="267"
+                r="279"
                 fill="none"
                 stroke="rgba(52, 211, 153, 0.16)"
                 strokeWidth="1"
@@ -184,17 +192,9 @@ export default function SkillsOrbit() {
               />
             </svg>
 
-            {/* Center Portrait Core */}
-            <div className="orbit-center-core">
-              <div className="orbit-center-ring" aria-hidden="true" />
-              <div className="orbit-portrait-frame">
-                <img
-                  src={profilePhoto}
-                  alt={`${profile.name} studio portrait`}
-                  className="orbit-portrait-img"
-                />
-                <div className="orbit-portrait-vignette" aria-hidden="true" />
-              </div>
+            {/* Center Standing Cartoon Character (Transparent Background) */}
+            <div className="orbit-character-core js-orbit-character">
+              <CartoonDeveloper className="orbit-character-svg" />
               <div className="orbit-center-badge">
                 <span className="pulse-dot" aria-hidden="true" />
                 <span>{profile.name}</span>
@@ -278,19 +278,11 @@ export default function SkillsOrbit() {
             </div>
           </div>
 
-          {/* Mobile Compact Center Portrait + Interactive Skill Pills */}
+          {/* Mobile Compact Standing Character + Interactive Skill Pills */}
           <div className="orbit-mobile-panel">
             <div className="orbit-mobile-hero">
-              <div className="orbit-center-core is-compact">
-                <div className="orbit-center-ring" aria-hidden="true" />
-                <div className="orbit-portrait-frame">
-                  <img
-                    src={profilePhoto}
-                    alt={`${profile.name} studio portrait`}
-                    className="orbit-portrait-img"
-                  />
-                  <div className="orbit-portrait-vignette" aria-hidden="true" />
-                </div>
+              <div className="orbit-character-core is-compact js-orbit-character">
+                <CartoonDeveloper className="orbit-character-svg" />
                 <div className="orbit-center-badge">
                   <span className="pulse-dot" aria-hidden="true" />
                   <span>{profile.name}</span>
